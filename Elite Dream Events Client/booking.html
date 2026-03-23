@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Dream Events Booking</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@3.4.1/dist/css/bootstrap.min.css" />
+  <link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,700,900" rel="stylesheet" />
+  <link rel="stylesheet" href="booking.css" />
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <nav class="nav-container">
+      <a href="index.html" class="logo">
+        <img src="assests/elite events logo.png" alt="Logo" style="height:50px" />
+      </a>
+      <span class="logo-text"><span class="prism">Elite</span><span class="flux">Events</span></span>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="booking.html" class="active">Booking</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Booking Form -->
+  <div id="booking" class="section">
+    <div class="section-center">
+      <div class="container">
+        <div class="row">
+          <div class="booking-form">
+            <div id="bookingMessage" class="alert alert-info" style="display:none"></div>
+            <div class="form-header">
+              <h1>Book your Event</h1>
+            </div>
+            <form id="bookingForm">
+              <!-- Name & Email -->
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <span class="form-label">Name</span>
+                    <input class="form-control" type="text" name="name" placeholder="Enter your name" required />
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <span class="form-label">Email</span>
+                    <input class="form-control" type="email" name="email" placeholder="Enter your email" required />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Phone -->
+              <div class="form-group">
+                <span class="form-label">Phone</span>
+                <input class="form-control" type="tel" name="phone" placeholder="Enter your phone number" required />
+              </div>
+
+              <!-- Event Type -->
+              <div class="form-group">
+                <span class="form-label">Event Type & Details</span>
+                <textarea class="form-control" name="eventType" placeholder="Describe your event" rows="5"></textarea>
+              </div>
+
+              <!-- Venue -->
+              <div class="form-group">
+                <span class="form-label">Select Venue</span>
+                <select id="venueSelect" name="venueId" class="form-control" required>
+                  <option value="">Loading venues...</option>
+                </select>
+              </div>
+
+              <!-- Guests & Budget -->
+              <div class="row">
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <span class="form-label">Guests</span>
+                    <input type="number" id="guestInput" name="guestCount" class="form-control"
+                      placeholder="Enter no. of guests" required />
+                  </div>
+                </div>
+                <div class="col-sm-6">
+                  <div class="form-group">
+                    <span class="form-label">Budget</span>
+                    <input class="form-control" type="number" name="budget" placeholder="Enter your budget" />
+                  </div>
+                </div>
+              </div>
+
+              <!-- Date & Time -->
+              <div class="row">
+                <div class="col-sm-5">
+                  <div class="form-group">
+                    <span class="form-label">Event Date</span>
+                    <input type="date" id="dateInput" name="date" class="form-control" required />
+                  </div>
+                </div>
+                <div class="col-sm-7">
+                  <div class="row">
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <span class="form-label">Hour</span>
+                        <select id="hourSelect" class="form-control" name="hour"></select>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <span class="form-label">Minute</span>
+                        <select id="minSelect" class="form-control" name="minute"></select>
+                      </div>
+                    </div>
+                    <div class="col-sm-4">
+                      <div class="form-group">
+                        <span class="form-label">AM/PM</span>
+                        <select id="ampmSelect" class="form-control" name="ampm"></select>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Submit -->
+              <div class="form-btn">
+                <button class="submit-btn btn btn-primary" type="submit">Book Now</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      window.location.href = "login_Signup.html";
+    }
+    document.addEventListener("DOMContentLoaded", () => {
+      // Populate hour, minute, am/pm selects
+      const hourSelect = document.getElementById("hourSelect");
+      const minSelect = document.getElementById("minSelect");
+      const ampmSelect = document.getElementById("ampmSelect");
+      for (let i = 1; i <= 12; i++) { hourSelect.innerHTML += `<option>${i}</option>`; }
+      for (let i = 0; i < 60; i += 5) { minSelect.innerHTML += `<option>${i.toString().padStart(2, '0')}</option>`; }
+      ["AM", "PM"].forEach(v => ampmSelect.innerHTML += `<option>${v}</option>`);
+
+      // Load venues dynamically (example: replace with API)
+      const venueSelect = document.getElementById("venueSelect");
+      const venues = [
+        { id: "taj-palace", name: "Taj Palace" },
+        { id: "taj-marquee", name: "Taj Marquee" },
+        { id: "al-fazal", name: "Al-Fazal Marquee" }
+      ];
+      venueSelect.innerHTML = `<option value="">Select Venue</option>`;
+      venues.forEach(v => {
+        venueSelect.innerHTML += `<option value="${v.id}">${v.name}</option>`;
+      });
+
+      // Handle form submit
+      const bookingForm = document.getElementById("bookingForm");
+      bookingForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const formData = new FormData(bookingForm);
+        const venueId = formData.get("venueId");
+        const guestCount = formData.get("guestCount");
+        const eventType = formData.get("eventType") || "";
+        const specialRequirements = formData.get("specialRequirements") || "";
+        const date = formData.get("date");
+        const hour = formData.get("hour");
+        const minute = formData.get("minute");
+        const ampm = formData.get("ampm");
+
+        if (!venueId || !guestCount || !date) {
+          alert("Please fill all required fields");
+          return;
+        }
+
+        let hr = parseInt(hour);
+        if (ampm === "PM" && hr !== 12) hr += 12;
+        if (ampm === "AM" && hr === 12) hr = 0;
+
+        const startDateTime = new Date(`${date}T${hr.toString().padStart(2, "0")}:${minute}:00`).toISOString();
+        const endDateTime = new Date(new Date(startDateTime).getTime() + 2 * 60 * 60 * 1000).toISOString();
+
+        try {
+          const res = await fetch("http://localhost:5000/api/bookings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ venueId, guestCount, startDateTime, endDateTime, eventType, specialRequirements })
+          });
+          const result = await res.json();
+          alert(result.success ? "Booking successful!" : "Error: " + result.message);
+          if (result.success) bookingForm.reset();
+        } catch (err) {
+          console.error(err);
+          alert("Something went wrong!");
+        }
+      });
+    });
+  </script>
+</body>
+
+</html>

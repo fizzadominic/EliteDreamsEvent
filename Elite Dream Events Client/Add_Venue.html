@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document</title>
+  <link rel="stylesheet" href="./Styles/add_venue.css" />
+</head>
+
+<body>
+  <div class="sidebar">
+    <h2>Admin</h2>
+
+    <a href="index.html">Home</a>
+    <a href="AdminDashboard.html">Dashboard</a>
+    <a href="Add_Venue.html">Add Venue</a>
+    <a href="View_Venue.html">View Venues</a>
+    <a href="index.html" style="margin-top: auto; background: linear-gradient(135deg, #eb3349, #f45c43); color: white; text-align: center; border-radius: 8px;">Go to Website</a>
+  </div>
+
+  <div class="main">
+    <h2>Add Venue</h2>
+
+    <form id="venueForm">
+
+      <input type="text" placeholder="Venue Name" name="name" required />
+      <input type="text" placeholder="Location" name="location" required />
+      <input type="number" placeholder="Price Per Hour" name="pricePerHour" required />
+      <input type="number" placeholder="Capacity" name="capacity" required />
+      <textarea placeholder="Description" name="description"></textarea>
+      <input type="text" placeholder="Amenities (comma separated)" name="amenities" />
+      <input type="text" placeholder="Image URLs (comma separated)" name="images" />
+      <button type="submit">Add Venue</button>
+
+    </form>
+
+    <div id="venueMessage"></div>
+  </div>
+  </div>
+
+  <script src="./Script/addVenue.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="login_Signup.css" />
+</head>
+
+<body>
+    <div class="mainContainer">
+
+        <div class="cont">
+            <div class="form sign-in">
+                <h2>Welcome</h2>
+                <label>
+                    <span>Email</span>
+                    <input type="email" id="loginEmail" />
+                </label>
+                <label>
+                    <span>Password</span>
+                    <input type="password" id="loginPassword" />
+                </label>
+
+                <p class="forgot-pass">Forgot password?</p>
+
+                <button type="button" class="submit" id="loginBtn">Sign In</button>
+
+                <div class="mobile-view">
+                    <p>dont have an account? <a href="#" class="toggle-link">Sign Up</a></p>
+                </div>
+
+            </div>
+            <div class="sub-cont">
+                <div class="img">
+                    <div class="img__text m--up">
+
+                        <h3>Don't have an account? Please Sign up!<h3>
+                    </div>
+                    <div class="img__text m--in">
+
+                        <h3>If you already has an account, just sign in.<h3>
+                    </div>
+                    <div class="img__btn">
+                        <span class="m--up">Sign Up</span>
+                        <span class="m--in">Sign In</span>
+                    </div>
+                </div>
+                <div class="form sign-up">
+                    <h2>Create your Account</h2>
+                    <label>
+                        <span>Name</span>
+                        <input type="text" id="signupName" />
+                    </label>
+                    <label>
+                        <span>Email</span>
+                        <input type="email" id="signupEmail" />
+                    </label>
+                    <label>
+                        <span>Password</span>
+                        <input type="password" id="signupPassword" />
+                    </label>
+                    <button type="button" class="submit" id="signupBtn">Sign Up</button>
+                    <div class="mobile-view">
+                        <p>Already have an account? <a href="#" class="toggle-link">Sign In</a></p>
+                    </div>
+
+
+                </div>
+            </div>
+        </div>
+
+
+
+
+    </div>
+
+    <script>
+        const container = document.querySelector(".cont");
+        const buttons = document.querySelectorAll(".img__btn, .toggle-link");
+
+        buttons.forEach((btn) => {
+            btn.addEventListener("click", () => {
+                container.classList.toggle("s--signup");
+            });
+        });
+
+
+        // LOGIN
+        async function loginUser() {
+
+            const email = document.getElementById("loginEmail").value;
+            const password = document.getElementById("loginPassword").value;
+
+            try {
+
+                const res = await fetch("http://localhost:5000/api/auth/login", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+
+                    // store token
+                    localStorage.setItem("token", data.data.token);
+
+                    // store role
+                    const role = data.data.user.role;
+                    localStorage.setItem("role", role);
+
+                    // redirect based on role
+                    if (role && role.toLowerCase() === "admin") {
+                        window.location.href = "AdminDashboard.html";
+                    } else {
+                        window.location.href = "booking.html";
+                    }
+
+                } else {
+                    alert(data.message);
+                }
+
+            } catch (error) {
+                console.error(error);
+            }
+        }
+
+
+        document.getElementById("loginBtn").addEventListener("click", loginUser);
+
+        // SIGNUP
+        document.getElementById("signupBtn").addEventListener("click", async () => {
+
+            const fullName = document.getElementById("signupName").value;
+            const email = document.getElementById("signupEmail").value;
+            const password = document.getElementById("signupPassword").value;
+
+
+            try {
+                const res = await fetch("http://localhost:5000/api/auth/register", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        fullName,
+                        email,
+                        password
+                    })
+                });
+
+                const data = await res.json();
+
+                if (data.success) {
+
+                    // store token
+                    localStorage.setItem("token", data.data.token);
+
+                    // store role
+                    const role = data.data.user.role;
+                    localStorage.setItem("role", role);
+
+                    if (role && role.toLowerCase() === "admin") {
+                        window.location.href = "AdminDashboard.html";
+                    } else {
+                        window.location.href = "booking.html";
+                    }
+
+                } else {
+                    alert(data.message);
+                }
+
+            } catch (error) {
+                console.error(error);
+                alert("uh oh! something went wrong. Please try again later.");
+
+            }
+
+
+
+
+        });
+    </script>
+</body>
+
+</html>

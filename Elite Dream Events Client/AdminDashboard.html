@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="./Styles/admindashboard.css" />
+  </head>
+  <body>
+    <div class="sidebar">
+      <h2>Dashboard</h2>
+
+      <a href="index.html">Home</a>
+      <a href="AdminDashboard.html">Dashboard</a>
+      <a href="Add_Venue.html">Add Venue</a>
+      <a href="View_Venue.html">View Venues</a>
+    </div>
+
+    <div class="main">
+      <h1>Welcome Admin</h1>
+      <div class="booking-container">
+        <h2>Bookings</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>User</th>
+              <th>Venue</th>
+              <th>Date / Time</th>
+              <th>Guests</th>
+              <th>Event Type</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="bookingTableBody">
+            <!-- dynamic rows go here -->
+          </tbody>
+        </table>
+      </div>
+
+    
+    </div>
+    <script src="./Script/bookingDashboard.js"></script>
+  </body>
+</html>
